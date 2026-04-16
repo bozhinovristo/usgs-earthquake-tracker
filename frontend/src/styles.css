@@ -1,0 +1,12 @@
+body {
+  background: #f4f6f9;
+}
+
+.map-container {
+  height: 520px;
+  width: 100%;
+}
+
+.dashboard-table {
+  max-height: 520px;
+}

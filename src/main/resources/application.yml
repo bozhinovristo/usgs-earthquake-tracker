@@ -1,0 +1,40 @@
+spring:
+  application:
+    name: earthquake-api
+  profiles:
+    active: dev
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+
+server:
+  port: 8080
+
+usgs:
+  feed-url: https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/all_hour.geojson
+  connect-timeout-ms: 5000
+  read-timeout-ms: 10000
+
+earthquake:
+  magnitude-threshold: 2.0
+  scheduler:
+    enabled: true
+    interval-ms: 3600000
+    initial-delay-ms: 5000
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+  api-docs:
+    path: /v3/api-docs
+
+logging:
+  level:
+    com.risto.earthquake: INFO
